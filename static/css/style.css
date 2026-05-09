@@ -1,0 +1,82 @@
+:root {
+    --base: #054A91;
+    --secondary: #3E7CB1;
+    --third: #81A4CD;
+    --backdrop: #DBE4EE;
+    --accent: #F17300;
+
+    --columns: 5;
+    --rows: 6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Set page defaults */
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    background-color: var(--backdrop);
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    /* overflow: hidden; */
+}
+
+h1 {
+    font-size: xx-large;
+    text-align: left;
+}
+
+
+
+
+
+.dashboard {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: repeat(var(--columns),1fr);
+    grid-template-rows: repeat(var(--rows),1fr);
+    gap: 24px;
+    padding: 24px;
+}
+
+.widget {
+    background-color: var(--third);
+    align-content: center;
+    border-radius: 15%;
+    border-radius:20px;
+    padding: 12px;
+    gap: 12px;
+    
+}
+
+.titleW {
+    grid-column: span 2;
+    grid-row: span 1;
+}
+
+.decalW {
+    grid-column: span 3;
+    grid-row: span 2;
+    
+}
+
+.scheduleW {
+    grid-column: span 2;
+    grid-row: span 4;
+}
+
+.moneyW {
+    grid-column: span 3;
+    grid-row: span 2;
+
+}
+
+.footerW {
+    grid-column: 1 / -1;
+    grid-row: 6 / 7;
+}

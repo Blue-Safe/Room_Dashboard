@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+    <body>
+        <div class="dashboard"> 
+            <div class="widget titleW">
+                <h1 id="welcome-message"> Welcome, Isaiah</h1>
+            </div>
+            
+            <div class="widget">
+                <p id="time">Time Loading...</p>
+            </div>
+
+            <div class="widget">
+                <p id="date">Date Loading...</p>
+            </div>
+            
+            <div class="widget">
+                <p id="weather">Weather loading...</p>
+            </div>
+
+            <div class="widget decalW">
+                This is a decal
+            </div>
+
+            <div class="widget scheduleW">
+                This is the calander and tasks manager
+            </div>
+            
+            <div class="widget moneyW">
+                this is the money tracker
+            </div>
+
+            <div class="widget footerW">
+                I am the footer
+            </div>
+
+
+
+
+
+            
+        </div>
+
+        
+
+
+
+
+        <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    </body>
+</html>

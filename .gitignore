@@ -1,0 +1,13 @@
+# Python junk
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Flask/env config
+.env
+
+# Google API credentials/tokens
+credentials.json
+token.json
+client_secret*.json

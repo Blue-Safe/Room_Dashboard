@@ -13,15 +13,13 @@ async function updateStatus() {
 
 updateStatus();
 
-
-
 async function updateWeather() {
     try {
         const response = await fetch("/weather");
         const data = await response.json();
 
         const weather = document.getElementById("weather");
-        weather.textContent = data.temperature;
+        weather.textContent = data.temperature + "°F";
     } catch(error) {
         const weather = document.getElementById("weather");
         weather.textContent = "Could not reach server.";
@@ -30,4 +28,150 @@ async function updateWeather() {
 
 updateWeather();
 
-setInterval(updateWeather, 720000);
+async function updateTime() {
+    try {
+        const now = new Date();
+        const time = document.getElementById("time");
+        const date = document.getElementById("date");
+        const message = document.getElementById("welcome-message");
+        const hour = now.getHours();
+
+        if ((hour >= 5) & (hour < 11)) {
+            message.textContent = "Good Morning, Isaiah";
+        }
+        else if ((hour >= 11) & (hour < 16)) {
+            message.textContent = "Good Afternoon, Isaiah";
+        }
+        else if ((hour >= 16) & (hour < 21)) {
+            message.textContent = "Good Evening, Isaiah";
+        }
+        else if ((hour >= 21) & (hour < 5)) {
+            message.textContent = "Good Night, Isaiah";
+        }
+        else {
+            message.textContent ="Welcome, Isaiah";
+        }
+
+        time.textContent = now.toLocaleTimeString();
+        date.textContent = now.toLocaleDateString();
+
+    }
+    catch(error) {
+        const time = document.getElementById("time");
+        const date = document.getElementById("date");
+        time.textContent = "Could not reach Time";
+        date.textContent = "Could not reach Date";
+    }
+}
+
+updateTime();
+
+/**
+ * Define Sorting functions. 
+ * Sorted by
+ * 1. Date
+ * 2. Priority
+ * 3. Alphabetically 
+ */
+function compareTasks(a, b) {
+    const dateCompare = new Date(a.Due) - new Date(b.Due);
+
+    if (dateCompare !== 0) {
+        return dateCompare;
+    }
+
+    const priorityCompare = a.Priority - b.Priority;
+
+    if (priorityCompare !== 0) {
+        return priorityCompare;
+    }
+
+    return a.Name.localeCompare(b.Name);
+}
+
+
+async function updateTasks() {
+    try {
+        const response = await fetch("/tasks");
+        const data = await response.json();
+
+        const taskOne = document.getElementById("Task-One");
+        const taskTwo = document.getElementById("Task-Two");
+        const taskThree = document.getElementById("Task-Three");
+
+        const taskOneDue = document.getElementById("Task-One-Due");
+        const taskTwoDue = document.getElementById("Task-Two-Due");
+        const taskThreeDue = document.getElementById("Task-Three-Due");
+
+        const sorted = [...data.tasks].sort(compareTasks);
+        
+        taskOne.textContent = sorted[0]["Name"];
+        taskTwo.textContent = sorted[1]["Name"];
+        taskThree.textContent = sorted[2]["Name"];
+
+        taskOneDue.textContent = sorted[0]["Due"];
+        taskTwoDue.textContent = sorted[1]["Due"];
+        taskThreeDue.textContent = sorted[2]["Due"];
+    }
+    catch(error) {
+        const taskOne = document.getElementById("Task-One");
+        const taskTwo = document.getElementById("Task-Two");
+        const taskThree = document.getElementById("Task-Three");
+        const taskOneDue = document.getElementById("Task-One-Due");
+        const taskTwoDue = document.getElementById("Task-Two-Due");
+        const taskThreeDue = document.getElementById("Task-Three-Due");
+
+        taskOne.textContent = "Could not reach server";
+        taskTwo.textContent = "Could not reach server";
+        taskThree.textContent = "Could not reach server";
+        taskOneDue.textContent = "";
+        taskTwoDue.textContent = "";
+        taskThreeDue.textContent = "";
+    }
+}
+
+updateTasks();
+
+async function updateEvents() {
+    try {
+        const response = await fetch("/calendar");
+        const data = await response.json();
+
+        const taskOne = document.getElementById("Event-One");
+        const taskTwo = document.getElementById("Event-Two");
+        const taskThree = document.getElementById("Event-Three");
+
+        const taskOneDue = document.getElementById("Event-One-Time");
+        const taskTwoDue = document.getElementById("Event-Two-Time");
+        const taskThreeDue = document.getElementById("Event-Three-Time");
+        
+        taskOne.textContent = data["events"][0][0];
+        taskTwo.textContent = data["events"][1][0];
+        taskThree.textContent = data["events"][2][0];
+
+        taskOneDue.textContent = data["events"][0][1];
+        taskTwoDue.textContent = data["events"][1][1];
+        taskThreeDue.textContent = data["events"][2][1];
+    }
+    catch(error) {
+        const taskOne = document.getElementById("Event-One");
+        const taskTwo = document.getElementById("Event-Two");
+        const taskThree = document.getElementById("Event-Three");
+
+        const taskOneDue = document.getElementById("Event-One-Time");
+        const taskTwoDue = document.getElementById("Event-Two-Time");
+        const taskThreeDue = document.getElementById("Event-Three-Time");
+
+        taskOne.textContent = "Could not reach server";
+        taskTwo.textContent = "Could not reach server";
+        taskThree.textContent = "Could not reach server";
+        taskOneDue.textContent = "";
+        taskTwoDue.textContent = "";
+        taskThreeDue.textContent = "";
+    }
+}
+updateEvents()
+setInterval(updateEvents,3600000)
+setInterval(updateTasks,30000);
+setInterval(updateTime,1000);
+setInterval(updateWeather, 3600000/60);

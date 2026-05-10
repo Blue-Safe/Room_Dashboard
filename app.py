@@ -1,6 +1,6 @@
 from flask import Flask, render_template
 import requests
-from services import calendar_service
+from services import calendar_service,fact_service,money_service
 
 app = Flask(__name__)
 
@@ -44,8 +44,14 @@ def task():
 @app.route("/calendar")
 def calendar():
     return calendar_service.readCalendar()
-     
 
+@app.route("/fact")
+def fact():
+     return fact_service.getFact()
+
+@app.route("/money")
+def money():
+     return money_service.getMoney()
 
 if __name__ == "__main__":
     app.run(

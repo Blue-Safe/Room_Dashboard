@@ -170,8 +170,89 @@ async function updateEvents() {
         taskThreeDue.textContent = "";
     }
 }
-updateEvents()
-setInterval(updateEvents,3600000)
+
+updateEvents();
+
+async function updateFact() {
+    try {
+        const response = await fetch("/fact");
+        const data = await response.json();
+        const fact = document.getElementById("fact");
+
+        fact.textContent = data[0]["fact"];
+
+
+        
+    } catch(error) {
+        const fact = document.getElementById("fact");
+        fact.textContent = "Could not reach fact";
+    }
+    
+}
+
+updateFact();
+
+/**
+ * Helper function for updateMoney()
+ * determines the percent that should be filled
+ */
+
+function percent(current, max) {
+    return Math.min((current / max) * 100, 100);
+}
+
+
+async function updateMoney() {
+    try {
+        const response = await fetch("/money");
+        const data = await response.json();
+
+        const checking = document.getElementById("checking-fill");
+        const savings  = document.getElementById("savings-fill");
+        const credit   = document.getElementById("credit-fill");
+
+        const checkingLabel = document.getElementById("checking-label");
+        const savingsLabel  = document.getElementById("savings-label");
+        const creditLabel   = document.getElementById("credit-label");
+
+        const checkingAmount = data["accounts"]["checking"];
+        const savingsAmount  = data["accounts"]["savings"];
+        const creditAmount   = data["accounts"]["credit_card"];
+
+        checking.style.height = `${percent(checkingAmount, 1000)}%`;
+        savings.style.height  = `${percent(savingsAmount, 5000)}%`;
+        credit.style.height   = `${percent(creditAmount, 3000)}%`;
+
+        checkingLabel.textContent = `$${checkingAmount} / $1000`;
+        savingsLabel.textContent  = `$${savingsAmount} / $5000`;
+        creditLabel.textContent   = `$${creditAmount} / $3000`;
+
+    } catch (error) {
+        console.error("Money update failed:", error);
+
+        const checking = document.getElementById("checking-fill");
+        const savings  = document.getElementById("savings-fill");
+        const credit   = document.getElementById("credit-fill");
+
+        const checkingLabel = document.getElementById("checking-label");
+        const savingsLabel  = document.getElementById("savings-label");
+        const creditLabel   = document.getElementById("credit-label");
+
+        checking.style.height = "0%";
+        savings.style.height = "0%";
+        credit.style.height = "0%";
+
+        checkingLabel.textContent = "Error";
+        savingsLabel.textContent = "Error";
+        creditLabel.textContent = "Error";
+    }
+}
+
+updateMoney();
+
+setInterval(updateMoney,3600000);
+setInterval(updateFact,216000);
+setInterval(updateEvents,3600000);
 setInterval(updateTasks,30000);
 setInterval(updateTime,1000);
 setInterval(updateWeather, 3600000/60);

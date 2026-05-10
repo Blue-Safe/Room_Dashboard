@@ -31,7 +31,7 @@
             </div>
 
             <div class="widget decalW">
-                This is a decal
+                <canvas id="decal-canvas"></canvas>
             </div>
 
             <div class="widget scheduleW">
@@ -65,18 +65,45 @@
             </div>
             
             <div class="widget moneyW">
-                this is the money tracker
-            </div>
 
+                <div class="finance-vats">
+
+                    <div class="vat-card">
+                        <h3>Checking</h3>
+
+                        <div class="vat">
+                            <div class="vat-fill" id="checking-fill"></div>
+                        </div>
+
+                        <p id="checking-label">$430 / $1000</p>
+                    </div>
+
+                    <div class="vat-card">
+                        <h3>Savings</h3>
+
+                        <div class="vat">
+                            <div class="vat-fill" id="savings-fill"></div>
+                        </div>
+
+                        <p id="savings-label">$1250 / $5000</p>
+                    </div>
+
+                    <div class="vat-card">
+                        <h3>Credit</h3>
+
+                        <div class="vat">
+                            <div class="vat-fill" id="credit-fill"></div>
+                        </div>
+
+                        <p id="credit-label">$800 / $3000</p>
+                    </div>
+
+                </div>
+
+            </div>
             <div class="widget footerW">
-                I am the footer
+                <p class="fact_text" id="fact">Fact loading...</p>
             </div>
-
-
-
-
-
-            
         </div>
 
         
@@ -85,5 +112,6 @@
 
 
         <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/decal_one.js') }}"></script>
     </body>
 </html>

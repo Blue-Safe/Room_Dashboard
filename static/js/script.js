@@ -80,15 +80,28 @@ function compareTasks(a, b) {
         return dateCompare;
     }
 
-    const priorityCompare = a.Priority - b.Priority;
-
-    if (priorityCompare !== 0) {
-        return priorityCompare;
-    }
-
     return a.Name.localeCompare(b.Name);
 }
+/**
+ * Make Tasks Due date pretty before they are displayed
+ */
+function formatDueDate(rawDue) {
+    if (!rawDue) {
+        return "No due date";
+    }
 
+    const date = new Date(rawDue);
+
+    if (isNaN(date)) {
+        return "";
+    }
+
+    return date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+    });
+}
 
 async function updateTasks() {
     try {
@@ -109,9 +122,10 @@ async function updateTasks() {
         taskTwo.textContent = sorted[1]["Name"];
         taskThree.textContent = sorted[2]["Name"];
 
-        taskOneDue.textContent = sorted[0]["Due"];
-        taskTwoDue.textContent = sorted[1]["Due"];
-        taskThreeDue.textContent = sorted[2]["Due"];
+        
+        taskOneDue.textContent = formatDueDate(sorted[0]["Due"]);
+        taskTwoDue.textContent = formatDueDate(sorted[1]["Due"]);
+        taskThreeDue.textContent = formatDueDate(sorted[2]["Due"]);
     }
     catch(error) {
         const taskOne = document.getElementById("Task-One");

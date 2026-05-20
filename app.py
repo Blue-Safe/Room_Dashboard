@@ -1,6 +1,6 @@
 from flask import Flask, render_template
 import requests
-from services import calendar_service,fact_service,money_service
+from services import fact_service, google_service,money_service
 
 app = Flask(__name__)
 
@@ -32,18 +32,11 @@ def weather():
 
 @app.route("/tasks")
 def task():
-     return {
-        "tasks": [
-            {"Name": "Final", "Due": "2026-05-10", "Priority": 2, "Complete": False},
-            {"Name": "Take out Trash", "Due": "2026-05-12", "Priority": 2, "Complete": False},
-            {"Name": "Clean room", "Due": "2026-05-13", "Priority": 1, "Complete": False},
-            {"Name": "Pay Bills", "Due": "2026-05-14", "Priority": 3, "Complete": False}
-        ]
-    }
+     return google_service.readTasks()
 
 @app.route("/calendar")
 def calendar():
-    return calendar_service.readCalendar()
+    return google_service.readCalendar()
 
 @app.route("/fact")
 def fact():

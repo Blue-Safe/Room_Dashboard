@@ -6,64 +6,102 @@ function resizeCanvas() {
     canvas.height = canvas.clientHeight;
 }
 
-function randomRange(min,max) {
-    return Math.random() * (max-min) + min;
+function randomRange(min, max) {
+    return Math.random() * (max - min) + min;
 }
 
-class Particle {
-    constructor(x, y, vx, vy, radius) {
-        this.x = x;
-        this.y = y;
-        this.vx = vx;
-        this.vy = vy;
-        this.radius = radius;
+class Node {
+    constructor(canvas) {
+        this.x = randomRange(0, canvas.width);
+        this.y = randomRange(0, canvas.height);
+        this.vx = randomRange(-0.35, 0.35);
+        this.vy = randomRange(-0.35, 0.35);
+        this.radius = randomRange(2, 4);
     }
 
     update(canvas) {
-        this.vx = this.vx + randomRange(-1,1);
-        this.vy = this.vy + randomRange(-1,1);
-        this.vx = Math.min(Math.max(this.vx,-5),5);
-        this.vy = Math.min(Math.max(this.vy,-5),5);
         this.x += this.vx;
         this.y += this.vy;
 
-        this.bounceOffWalls(canvas);
+        if (this.x < -10) this.x = canvas.width + 10;
+        if (this.x > canvas.width + 10) this.x = -10;
+        if (this.y < -10) this.y = canvas.height + 10;
+        if (this.y > canvas.height + 10) this.y = -10;
     }
 
     draw(ctx) {
+        // Shawdow
+        ctx.beginPath();
+        ctx.arc(this.x - 1, this.y + 1, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "rgb(0, 0, 0)";
+        ctx.fill();
+
+        // Main circle
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
         ctx.fill();
-    }
 
-    bounceOffWalls(canvas) {
-        if (this.x - this.radius < 0 || this.x + this.radius > canvas.width) {
-            this.vx *= -1;
-        }
-
-        if (this.y - this.radius < 0 || this.y + this.radius > canvas.height) {
-            this.vy *= -1;
-        }
     }
 }
 
 resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
+window.addEventListener("resize", () => {
+    resizeCanvas();
+    createNodes();
+});
 
-const particles = []
-for (let i=0;i<50;i++) {
-    particles[i] = new Particle(randomRange(100,canvas.width-100),randomRange(100,canvas.height-100),randomRange(1,5),randomRange(1,5),randomRange(10,20));
+let nodes = [];
+
+function createNodes() {
+    nodes = [];
+
+    const nodeCount = Math.floor((canvas.width * canvas.height) / 12000);
+
+    for (let i = 0; i < nodeCount; i++) {
+        nodes.push(new Node(canvas));
+    }
+}
+
+function drawConnections() {
+    const maxDistance = 140;
+
+    for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+            const dx = nodes[i].x - nodes[j].x;
+            const dy = nodes[i].y - nodes[j].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < maxDistance) {
+                const opacity = 1 - distance / maxDistance;
+
+                ctx.beginPath();
+                ctx.moveTo(nodes[i].x, nodes[i].y);
+                ctx.lineTo(nodes[j].x, nodes[j].y);
+                ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.25})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+        }
+    }
 }
 
 function animate() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    ctx.fillStyle = "#ffa500";
-    for (const particle of particles) {
-        particle.update(canvas);
-        particle.draw(ctx);
+    for (const node of nodes) {
+        node.update(canvas);
     }
+
+    drawConnections();
+
+    ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+    for (const node of nodes) {
+        node.draw(ctx);
+    }
+
     requestAnimationFrame(animate);
 }
 
+createNodes();
 animate();

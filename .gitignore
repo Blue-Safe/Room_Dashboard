@@ -11,3 +11,9 @@ venv/
 credentials.json
 token.json
 client_secret*.json
+
+# Personal Data
+data/
+data/pending/
+data/completed/
+data/archive/

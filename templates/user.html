@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>user</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+    <body>
+        <div class="dashboard">
+        <div class="widget titleW" style="grid-column: span 5; grid-row: span 1;"> 
+            <h1 style ="text-align: center;"> Welcome, Isaiah</h1>
+            <h2> Please leave your message below</h2>
+        </div>
+        <div class="widget messageW">
+        <textarea id="promptBox" class="message" placeholder="Type here..."></textarea>
+
+        <button id="submitButton" class="submitB">Submit</button>
+        
+        <div class="widget">
+            <h2 id="statusText">status Text</h2>
+        </div>
+        </div>
+
+        
+
+        </div>
+
+
+
+        <script src="{{ url_for('static', filename='js/user.js') }}"></script>
+    </body>
+</html>

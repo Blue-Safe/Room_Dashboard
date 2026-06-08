@@ -12,8 +12,10 @@ SCOPES = ["https://www.googleapis.com/auth/calendar.readonly","https://www.googl
 
 def readCalendar():
   creds = None
+
   if os.path.exists("token.json"):
     creds = Credentials.from_authorized_user_file("token.json", SCOPES)
+
   if not creds or not creds.valid:
     if creds and creds.expired and creds.refresh_token:
       creds.refresh(Request())
@@ -22,15 +24,15 @@ def readCalendar():
           "credentials.json", SCOPES
       )
       creds = flow.run_local_server(port=0)
-    # Save the credentials for the next run
+
     with open("token.json", "w") as token:
       token.write(creds.to_json())
+
   try:
     service = build("calendar", "v3", credentials=creds)
 
-    # Call the Calendar API
     now = datetime.datetime.now(tz=datetime.timezone.utc).isoformat()
-    print("Getting the upcoming 3 events")
+
     events_result = (
         service.events()
         .list(
@@ -42,27 +44,35 @@ def readCalendar():
         )
         .execute()
     )
+
     events = events_result.get("items", [])
 
-    if not events:
-      print("No upcoming events found.")
-      return
-
-    # Format first three events for dashboard
     data = {
       "events": []
     }
-    for event in events:
 
+    if not events:
+      print("No upcoming events found.")
+      return data
+
+    for event in events:
       start = event["start"].get("dateTime", event["start"].get("date"))
-      time = start[11:16]
-      data["events"].append((event["summary"],time))
+
+      if "T" in start:
+        time = start[11:16]
+      else:
+        time = "All day"
+
+      data["events"].append((event["summary"], time))
+
     return data
-      
 
   except HttpError as error:
     print(f"An error occurred: {error}")
-
+    return {
+      "events": [],
+      "error": str(error)
+    }
 def readTasks():
   """Shows basic usage of the Tasks API.
   Prints the title and ID of the first 10 task lists.
@@ -115,9 +125,11 @@ def readTasks():
 
     if not items:
       print("No task lists found.")
-      return
+      return {
+        "tasks": []
+  }
     
-    for task in tasks["items"]:
+    for task in tasks.get("items", []):
       taskData = {}
       taskData["Name"] = task.get("title","Untitlted")
       taskData["Due"] = task.get("due","No due date")
@@ -129,6 +141,10 @@ def readTasks():
       
   except HttpError as err:
     print(err)
+    return {
+      "tasks": [],
+      "error": str(err)
+    }
 
 if __name__ == "__main__":
   readCalendar()
